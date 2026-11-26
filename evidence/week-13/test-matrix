@@ -1,0 +1,5 @@
+No.	Fitur yang Diuji	Hasil Pengujian	Status
+1	Menampilkan data kursus	Data kursus berhasil ditampilkan dalam tabel dengan 21 data.	Berhasil
+2	Pagination halaman 1	Sistem menampilkan 10 data kursus pada halaman pertama.	Berhasil
+3	Pagination halaman 2	Sistem berhasil menampilkan data kursus pada halaman kedua.	Berhasil
+4	Filter status Open	Sistem menampilkan kursus berstatus Open dan filter tetap aktif ketika berpindah halaman.	Berhasil

@@ -224,5 +224,8 @@
 
     </main>
 
+    {{-- Memanggil JavaScript dari halaman --}}
+    @stack('scripts')
+    
 </body>
 </html>

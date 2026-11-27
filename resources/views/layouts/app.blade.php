@@ -192,22 +192,48 @@
 
             <nav class="kn-links">
 
-                <a href="{{ route('home') }}"
-                   class="{{ request()->routeIs('home') ? 'kn-active' : '' }}">
-                    Beranda
-                </a>
+    <a href="{{ route('home') }}"
+       class="{{ request()->routeIs('home') ? 'kn-active' : '' }}">
+        Beranda
+    </a>
 
-                <a href="{{ route('courses.index') }}"
-                   class="{{ request()->routeIs('courses.*') ? 'kn-active' : '' }}">
-                    Courses
-                </a>
+    <a href="{{ route('courses.index') }}"
+       class="{{ request()->routeIs('courses.*') ? 'kn-active' : '' }}">
+        Courses
+    </a>
 
-                <a href="{{ route('enrollments.create') }}"
-                   class="{{ request()->routeIs('enrollments.*') ? 'kn-active' : '' }}">
-                    Pendaftaran
-                </a>
+    <a href="{{ route('enrollments.create') }}"
+       class="{{ request()->routeIs('enrollments.*') ? 'kn-active' : '' }}">
+        Pendaftaran
+    </a>
 
-            </nav>
+    @guest
+        <a href="{{ route('login') }}"
+           class="{{ request()->routeIs('login') ? 'kn-active' : '' }}">
+            Login
+        </a>
+    @endguest
+
+    @auth
+        <a href="{{ route('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ route('profile') }}">
+            Profil
+        </a>
+
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit"
+                style="background:none; border:none; color:white;
+                font-size:16px; font-weight:600; cursor:pointer;">
+                Logout
+            </button>
+        </form>
+    @endauth
+
+</nav>
         </div>
     </header>
 

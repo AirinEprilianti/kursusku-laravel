@@ -1,3 +1,4 @@
+
 <div id="course-results">
 
     <div class="kl-card">
@@ -45,27 +46,36 @@
 
                             <td>
                                 <div class="kl-actions">
+
+                                    {{-- Tombol Detail --}}
                                     <a href="{{ route('courses.show', $course) }}"
                                        class="kl-action kl-detail">
                                         Detail
                                     </a>
 
+                                    {{-- Tombol Edit --}}
                                     <a href="{{ route('courses.edit', $course) }}"
                                        class="kl-action kl-edit">
                                         Edit
                                     </a>
 
-                                    <form method="POST"
-                                          action="{{ route('courses.destroy', $course) }}"
-                                          onsubmit="return confirm('Hapus kursus ini?')">
-                                        @csrf
-                                        @method('DELETE')
+                                    {{-- Tombol Hapus Khusus Admin --}}
+                                    @if(auth()->user()->role === 'admin')
+                                        <form method="POST"
+                                              action="{{ route('courses.destroy', $course) }}"
+                                              onsubmit="return confirm('Hapus kursus ini?')">
 
-                                        <button type="submit"
-                                                class="kl-action kl-delete">
-                                            Hapus
-                                        </button>
-                                    </form>
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="kl-action kl-delete">
+                                                Hapus
+                                            </button>
+
+                                        </form>
+                                    @endif
+
                                 </div>
                             </td>
                         </tr>
@@ -77,6 +87,7 @@
                             </td>
                         </tr>
                     @endforelse
+
                 </tbody>
 
             </table>

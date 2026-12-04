@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -11,7 +10,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        /* RESET */
         * {
             margin: 0;
             padding: 0;
@@ -43,17 +41,14 @@
         /* NAVBAR */
         .kn-nav {
             width: 100%;
-            background: linear-gradient(
-                100deg,
-                #6020bd,
-                #8038f5
-            );
+            background: linear-gradient(100deg, #6020bd, #8038f5);
+            box-shadow: 0 4px 15px rgba(91, 33, 182, 0.12);
         }
 
         .kn-inner {
             max-width: 1140px;
             width: 92%;
-            height: 72px;
+            min-height: 72px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -66,28 +61,52 @@
             font-size: 23px;
             font-weight: 800;
             text-decoration: none;
+            white-space: nowrap;
         }
 
         .kn-links {
             display: flex;
             align-items: center;
-            gap: 28px;
+            justify-content: flex-end;
+            gap: 24px;
         }
 
         .kn-links a {
             color: white !important;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             text-decoration: none;
+            white-space: nowrap;
+            transition: opacity 0.2s ease;
         }
 
         .kn-links a:hover {
+            opacity: 0.8;
             text-decoration: underline;
         }
 
         .kn-links a.kn-active {
             text-decoration: underline;
             text-underline-offset: 6px;
+        }
+
+        .kn-links form {
+            margin: 0;
+        }
+
+        .kn-logout {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .kn-logout:hover {
+            text-decoration: underline;
+            opacity: 0.8;
         }
 
         /* AREA KONTEN */
@@ -126,11 +145,7 @@
         .btn-primary,
         .btn-success {
             color: white !important;
-            background: linear-gradient(
-                120deg,
-                #7c3aed,
-                #8b5cf6
-            ) !important;
+            background: linear-gradient(120deg, #7c3aed, #8b5cf6) !important;
             border-color: #7c3aed !important;
             border-radius: 9px;
         }
@@ -140,7 +155,7 @@
             background: #5b21b6 !important;
         }
 
-        /* ALERT */
+        /* ALERT SUKSES */
         .alert-success {
             background: #ede9fe !important;
             color: #5b21b6 !important;
@@ -151,13 +166,24 @@
             margin-bottom: 20px;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 600px) {
+        /* RESPONSIVE TABLET */
+        @media (max-width: 1000px) {
             .kn-inner {
-                height: auto;
-                min-height: 72px;
                 flex-wrap: wrap;
                 padding: 12px 0;
+            }
+
+            .kn-links {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 14px;
+            }
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 600px) {
+            .kn-inner {
+                min-height: 72px;
             }
 
             .kn-brand {
@@ -165,10 +191,11 @@
             }
 
             .kn-links {
-                gap: 14px;
+                gap: 12px;
             }
 
-            .kn-links a {
+            .kn-links a,
+            .kn-logout {
                 font-size: 13px;
             }
 
@@ -186,62 +213,96 @@
     <header class="kn-nav">
         <div class="kn-inner">
 
+            <!-- LOGO -->
             <a class="kn-brand" href="{{ route('home') }}">
                 KursusKu
             </a>
 
             <nav class="kn-links">
 
-    <a href="{{ route('home') }}"
-       class="{{ request()->routeIs('home') ? 'kn-active' : '' }}">
-        Beranda
-    </a>
+                <!-- BERANDA -->
+                <a href="{{ route('home') }}"
+                   class="{{ request()->routeIs('home') ? 'kn-active' : '' }}">
+                    Beranda
+                </a>
 
-    <a href="{{ route('courses.index') }}"
-       class="{{ request()->routeIs('courses.*') ? 'kn-active' : '' }}">
-        Courses
-    </a>
+                <!-- COURSES -->
+                <a href="{{ route('courses.index') }}"
+                   class="{{ request()->routeIs('courses.*') ? 'kn-active' : '' }}">
+                    Courses
+                </a>
 
-    <a href="{{ route('enrollments.create') }}"
-       class="{{ request()->routeIs('enrollments.*') ? 'kn-active' : '' }}">
-        Pendaftaran
-    </a>
+                <!-- PENDAFTARAN PUBLIC -->
+                <a href="{{ url('/pendaftaran-public') }}"
+                   class="{{ request()->is('pendaftaran-public') ? 'kn-active' : '' }}">
+                    Pendaftaran
+                </a>
 
-    @guest
-        <a href="{{ route('login') }}"
-           class="{{ request()->routeIs('login') ? 'kn-active' : '' }}">
-            Login
-        </a>
-    @endguest
+                <!-- MENU PENGUNJUNG -->
+                @guest
+                    <a href="{{ route('login') }}"
+                       class="{{ request()->routeIs('login') ? 'kn-active' : '' }}">
+                        Login
+                    </a>
+                @endguest
 
-    @auth
-        <a href="{{ route('dashboard') }}">
-            Dashboard
-        </a>
+                <!-- MENU PENGGUNA LOGIN -->
+                @auth
 
-        <a href="{{ route('profile') }}">
-            Profil
-        </a>
+                    <!-- ENROLLMENT -->
+                    <a href="{{ route('enrollments.create') }}"
+                       class="{{ request()->routeIs('enrollments.*') ? 'kn-active' : '' }}">
+                        Enrollment
+                    </a>
 
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit"
-                style="background:none; border:none; color:white;
-                font-size:16px; font-weight:600; cursor:pointer;">
-                Logout
-            </button>
-        </form>
-    @endauth
+                    <!-- DASHBOARD -->
+                    <a href="{{ route('dashboard') }}"
+                       class="{{ request()->routeIs('dashboard') ? 'kn-active' : '' }}">
+                        Dashboard
+                    </a>
 
-</nav>
+                    <!-- PARTICIPANT KHUSUS ADMIN -->
+                    @if(auth()->user()->role === 'admin')
+                        <a href="{{ route('participants.index') }}"
+                           class="{{ request()->routeIs('participants.*') ? 'kn-active' : '' }}">
+                            Participant
+                        </a>
+                    @endif
+
+                    <!-- AKUN STAFF KHUSUS ADMIN -->
+                    @if(auth()->user()->role === 'admin')
+                        <a href="{{ route('staff.index') }}"
+                           class="{{ request()->routeIs('staff.*') ? 'kn-active' : '' }}">
+                            Akun Staff
+                        </a>
+                    @endif
+
+                    <!-- PROFIL -->
+                    <a href="{{ route('profile') }}"
+                       class="{{ request()->routeIs('profile') ? 'kn-active' : '' }}">
+                        Profil
+                    </a>
+
+                    <!-- LOGOUT -->
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+
+                        <button type="submit" class="kn-logout">
+                            Logout
+                        </button>
+                    </form>
+
+                @endauth
+
+            </nav>
         </div>
     </header>
 
     <!-- KONTEN HALAMAN -->
     <main class="page-main">
 
-        @if (session('success'))
-            <div class="alert alert-success">
+        @if(session('success'))
+            <div class="alert-success">
                 {{ session('success') }}
             </div>
         @endif
@@ -250,8 +311,7 @@
 
     </main>
 
-    {{-- Memanggil JavaScript dari halaman --}}
     @stack('scripts')
-    
+
 </body>
 </html>
